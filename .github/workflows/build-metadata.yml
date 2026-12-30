@@ -1,0 +1,14 @@
+name: Build Metadata
+on:
+  workflow_dispatch:
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create build file
+        run: date -u +"%Y-%m-%d" > build.txt
+      - name: Upload build metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-metadata
+          path: build.txt
